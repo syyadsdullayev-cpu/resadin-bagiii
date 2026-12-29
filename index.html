@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rəşadın Bağı — Meyvə Tingləri</title>
+  <!-- Gözəl Azərbaycan dəstəkli şriftlər -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f2;
+      color: #1f2e1f;
+      line-height: 1.6;
+    }
+
+    /* Üst başlıq (Header) */
+    header {
+      background-color: #1b4332;
+      color: #ffffff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Sol üst küncdəki loqo */
+    .logo {
+      font-family: 'Marck Script', cursive;
+      font-size: 2.2rem;
+      color: #d8f3dc;
+      letter-spacing: 1px;
+    }
+
+    .header-note {
+      font-size: 0.9rem;
+      color: #b7e4c7;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* Mərkəzi gözə çarpan hissə (Hero) */
+    .hero {
+      background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 64px 20px;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      max-width: 820px;
+      margin: 0 auto 14px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e9f5ec;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Əsas məzmun konteyneri */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #1b4332;
+      margin-bottom: 24px;
+    }
+
+    /* Ting kartlarının düzülüşü (Grid) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    /* Hər bir tingin haşiyəli düymə-kartı */
+    .category-card {
+      background-color: #ffffff;
+      border: 2px solid #95d5b2;
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.05);
+    }
+
+    .category-card:hover {
+      border-color: #2d6a4f;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(27, 67, 50, 0.12);
+    }
+
+    .category-card.active {
+      background-color: #d8f3dc;
+      border-color: #1b4332;
+    }
+
+    .category-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .category-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1b4332;
+    }
+
+    .category-hint {
+      font-size: 0.85rem;
+      color: #52796f;
+      margin-top: 4px;
+    }
+
+    /* Kliklədikdə aşağıda açılan növlər bölməsi */
+    .details-box {
+      display: none;
+      background-color: #ffffff;
+      border: 2px solid #1b4332;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(27, 67, 50, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .details-box.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d8f3dc;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .details-header h3 {
+      font-size: 1.4rem;
+      color: #1b4332;
+    }
+
+    /* Qiymət göstərilən hissə */
+    .price-display {
+      background-color: #f4f7f2;
+      border: 1px dashed #2d6a4f;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #1b4332;
+    }
+
+    .price-display span {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #b5651d;
+    }
+
+    /* Növlərin siyahısı */
+    .varieties-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .variety-btn {
+      background-color: #f8faf7;
+      border: 1px solid #b7e4c7;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1f2e1f;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .variety-btn:hover {
+      background-color: #e9f5ec;
+      border-color: #2d6a4f;
+    }
+
+    .variety-btn.selected {
+      background-color: #1b4332;
+      color: #ffffff;
+      border-color: #1b4332;
+    }
+
+    .selected-info {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background-color: #e9f5ec;
+      border-radius: 10px;
+      color: #1b4332;
+      font-weight: 500;
+      display: none;
+    }
+
+    .selected-info.show {
+      display: block;
+    }
+
+    /* Alt hissə (Footer) */
+    footer {
+      background-color: #1b4332;
+      color: #d8f3dc;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Mobil ekranlar üçün tənzimləmə */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.6rem; }
+      .logo { font-size: 1.8rem; }
+      header { padding: 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sol üst küncdə loqo olan başlıq -->
+  <header>
+    <div class="logo">Rəşadın bağı</div>
+    <div class="header-note">Sağlam &amp; Yerli Tinglər</div>
+  </header>
+
+  <!-- Mərkəzi gözə çarpan yazı -->
+  <section class="hero">
+    <h1>Ən münasib qiymətə sağlam meyvə tinglərinin topdan satışı</h1>
+    <p>Bağımızdan və rayonlardan seçilmiş ən yaxşı növ tinglər. Növləri görmək üçün aşağıdakı qutuların üzərinə klikləyin.</p>
+  </section>
+
+  <!-- Ting kateqoriyaları -->
+  <main class="container">
+    <h2 class="section-title">Ting Kateqoriyaları</h2>
+
+    <div class="grid" id="categoriesGrid">
+      <!-- Bura JavaScript ilə avtomatik doldurulacaq -->
+    </div>
+
+    <!-- Aşağıda açılacaq növlər və qiymət bölməsi -->
+    <div class="details-box" id="detailsBox">
+      <div class="details-header">
+        <h3 id="detailsTitle">Seçilmiş ting</h3>
+        <div class="price-display">
+          Qiymət: <span id="priceValue">0.00 AZN</span>
+        </div>
+      </div>
+
+      <p style="margin-bottom: 14px; color: #52796f; font-size: 0.95rem;">
+        Qiyməti görmək üçün növün üzərinə klikləyin:
+      </p>
+
+      <div class="varieties-list" id="varietiesList">
+        <!-- Növlər bura düşəcək -->
+      </div>
+
+      <div class="selected-info" id="selectedInfo">
+        <!-- Seçilmiş növ haqqında qısa bildiriş -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Rəşadın bağı — Zəhmət və sevgi ilə yetişdirilmiş tinglər.
+  </footer>
+
+  <script>
+    // Bütün tinglərin və növlərinin siyahısı (istədiyin vaxt buradan ad və qiymət dəyişə bilərsən)
+    const tingData = [
+      {
+        id: 'alma',
+        name: 'Alma tingləri',
+        icon: '🍎',
+        varieties: [
+          { name: 'Qızıləhmədi', price: '0.00 AZN' },
+          { name: 'Palmet alma', price: '0.00 AZN' },
+          { name: 'Sarı turş alma', price: '0.00 AZN' },
+          { name: 'Quba alması', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'armud',
+        name: 'Armud tingləri',
+        icon: '🍐',
+        varieties: [
+          { name: 'Cır armud', price: '0.00 AZN' },
+          { name: 'Düşes', price: '0.00 AZN' },
+          { name: 'Qış armudu', price: '0.00 AZN' },
+          { name: 'Abasbəyi', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'nar',
+        name: 'Nar tingləri',
+        icon: '🌺',
+        varieties: [
+          { name: 'Gülöyşə', price: '0.00 AZN' },
+          { name: 'Vələs', price: '0.00 AZN' },
+          { name: 'Şirin nar', price: '0.00 AZN' },
+          { name: 'Qırmızı qabıq', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'uzum',
+        name: 'Üzüm tingləri',
+        icon: '🍇',
+        varieties: [
+          { name: 'Ağ şanı', price: '0.00 AZN' },
+          { name: 'Qara şanı', price: '0.00 AZN' },
+          { name: 'Kişmişi', price: '0.00 AZN' },
+          { name: 'Təbrizi', price: '0.00 AZN' },
+          { name: 'Hüseyni', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'xurma',
+        name: 'Xurma tingləri',
+        icon: '🟠',
+        varieties: [
+          { name: 'Kral xurması', price: '0.00 AZN' },
+          { name: 'Buruq xurma', price: '0.00 AZN' },
+          { name: 'Yerli şirin xurma', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'encir',
+        name: 'Əncir tingləri',
+        icon: '🟣',
+        varieties: [
+          { name: 'Qara əncir', price: '0.00 AZN' },
+          { name: 'Sadə (sarı/ağ) əncir', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'qovaq',
+        name: 'Qovaq tingləri',
+        icon: '🌳',
+        varieties: [
+          { name: 'Sərv qovaq', price: '0.00 AZN' },
+          { name: 'Yerli qovaq', price: '0.00 AZN' }
+        ]
+      },
+      {
+        id: 'sam',
+        name: 'Şam ağacları',
+        icon: '🌲',
+        varieties: [
+          { name: 'Eldar şamı', price: '0.00 AZN' },
+          { name: 'Qara şam', price: '0.00 AZN' },
+          { name: 'Həmişəyaşıl bəzək şamı', price: '0.00 AZN' }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById('categoriesGrid');
+    const detailsBox = document.getElementById('detailsBox');
+    const detailsTitle = document.getElementById('detailsTitle');
+    const varietiesList = document.getElementById('varietiesList');
+    const priceValue = document.getElementById('priceValue');
+    const selectedInfo = document.getElementById('selectedInfo');
+
+    // Kateqoriya kartlarını ekrana çıxarırıq
+    tingData.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'category-card';
+      card.innerHTML = `
+        <span class="category-icon">${item.icon}</span>
+        <div class="category-name">${item.name}</div>
+        <div class="category-hint">${item.varieties.length} növ mövcuddur</div>
+      `;
+
+      card.addEventListener('click', () => {
+        // Əvvəlki aktiv kartdan seçimi silirik
+        document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        // Aşağıdakı qutunu açırıq
+        detailsBox.classList.add('show');
+        detailsTitle.textContent = `${item.icon} ${item.name}`;
+        priceValue.textContent = '0.00 AZN';
+        selectedInfo.classList.remove('show');
+
+        // Növləri təmizləyib yenidən yazırıq
+        varietiesList.innerHTML = '';
+        item.varieties.forEach((variety) => {
+          const btn = document.createElement('button');
+          btn.className = 'variety-btn';
+          btn.textContent = variety.name;
+
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.variety-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            priceValue.textContent = variety.price;
+            selectedInfo.textContent = `Seçdiyiniz növ: ${variety.name} (${item.name}) — Qiymət: ${variety.price}`;
+            selectedInfo.classList.add('show');
+          });
+
+          varietiesList.appendChild(btn);
+        });
+
+        // Aşağıdakı açılan bölməyə hamar sürüşmə (scroll)
+        detailsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      grid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
